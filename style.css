@@ -1,0 +1,23 @@
+*{box-sizing:border-box}
+body{margin:0;padding:32px 16px 64px;min-height:100vh;text-align:center;background:radial-gradient(circle at top,#fff,#ffd9e6);color:#4a2b3a;font:400 1.3rem/1.4 Gaegu,cursive}
+h1{margin:0;font-size:clamp(2.4rem,9vw,4rem);line-height:1.1;color:#c92f66}
+button{font:700 1.2rem Gaegu,cursive;cursor:pointer}
+#stage{height:300px;perspective:900px;touch-action:pan-y;cursor:grab;user-select:none}
+#cake{position:relative;top:170px;left:50%;width:0;height:0;transform-style:preserve-3d}
+#cake div{position:absolute;transform-style:preserve-3d}
+.side,.top{backface-visibility:hidden}
+.top{border-radius:50%}
+.candle{width:10px;height:36px;margin-left:-5px;background:repeating-linear-gradient(45deg,#fff 0 5px,#e75a8a 5px 10px);border-radius:3px}
+.candle::after{content:"";position:absolute;left:-2px;top:-22px;width:14px;height:22px;border-radius:50% 50% 45% 45%;background:radial-gradient(circle at 50% 70%,#fff6a8,#ff9d2e);box-shadow:0 0 18px 5px #ffc04d99;animation:flicker .5s infinite alternate}
+.out .candle::after{display:none}
+@keyframes flicker{to{transform:scale(.85,1.1)}}
+#blow{border:0;border-radius:99px;padding:10px 24px;background:#c92f66;color:#fff}
+#open{display:block;position:relative;width:min(300px,90%);height:180px;margin:48px auto 0;border:0;border-radius:14px;background:#ff9fbd;color:#4a2b3a;perspective:600px}
+.flap{position:absolute;inset:0 0 auto;height:100px;background:#ffc2d4;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s}
+.seal{position:absolute;top:72px;left:calc(50% - 24px);width:48px;height:48px;border-radius:50%;background:#c92f66;color:#fff;line-height:48px}
+.label{position:absolute;bottom:16px;left:0;right:0}
+#open[aria-expanded="true"] .flap{transform:rotateX(180deg)}
+#letter{display:none;max-width:420px;margin:16px auto;padding:24px;text-align:left;background:#fffdf8;border-radius:8px;box-shadow:0 12px 30px #a0305033;transform-origin:top}
+#letter.show{display:block;animation:unfold .9s ease-out}
+@keyframes unfold{from{transform:perspective(700px) rotateX(-90deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
